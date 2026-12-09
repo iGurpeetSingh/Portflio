@@ -223,3 +223,91 @@ a{color:inherit;text-decoration:none}
 .site.chat-mode .conversation::-webkit-scrollbar{display:none;width:0;height:0}
 .site.chat-mode .chat-line{flex-shrink:0}
 .site.chat-mode .chat-compose{flex-shrink:0}
+
+
+/* Animated multicolor gradient rim for the two portfolio chat boxes. */
+.chat-launcher,.chat-compose{
+  isolation:isolate;
+  overflow:hidden;
+  border:2px solid transparent;
+  background:transparent;
+  box-shadow:0 12px 35px rgba(0,0,0,.2),0 0 20px rgba(78,205,196,.08);
+}
+.chat-launcher::before,.chat-compose::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  width:200%;
+  height:200%;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,#ff6b6b,#4ecdc4,#45b7d1,#96ceb4,#feca57,#ff9ff3,#ff6b6b);
+  z-index:-2;
+  filter:blur(7px);
+  opacity:.98;
+  animation:chat-gradient-spin 7s linear infinite;
+  pointer-events:none;
+}
+.chat-launcher::after,.chat-compose::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:inherit;
+  background:#242424;
+  z-index:-1;
+  pointer-events:none;
+}
+.light .chat-launcher::after,.light .chat-compose::after{background:#e9e5dc}
+.site.chat-mode .chat-compose::after{background:rgba(36,36,36,.97)}
+.site.light.chat-mode .chat-compose::after{background:rgba(233,229,220,.97)}
+.chat-launcher>* ,.chat-compose>*{position:relative;z-index:1}
+@keyframes chat-gradient-spin{to{transform:rotate(360deg)}}
+.chat-launcher:hover,.chat-compose:hover{
+  box-shadow:0 14px 38px rgba(0,0,0,.25),0 0 24px rgba(78,205,196,.12);
+}
+
+/* Colorful technology marks keep the skill list visual and easy to scan. */
+.skill-group .skill-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:38px;
+  padding:7px 11px;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:22px;
+  background:rgba(255,255,255,.035);
+  color:var(--text);
+  font-size:11px;
+  line-height:1;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.skill-group .skill-chip:hover{
+  transform:translateY(-2px);
+  border-color:rgba(246,185,0,.48);
+  background:rgba(246,185,0,.07);
+}
+.skill-chip img{
+  display:block;
+  width:19px;
+  height:19px;
+  object-fit:contain;
+  flex:0 0 19px;
+}
+.skill-fallback{
+  display:inline-grid;
+  place-items:center;
+  width:19px;
+  height:19px;
+  flex:0 0 19px;
+  border-radius:6px;
+  color:#111;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:-.4px;
+}
+@media(max-width:620px){
+  .skill-group .skill-chip{min-height:32px;padding:6px 9px;gap:6px;font-size:10px}
+  .skill-chip img,.skill-fallback{width:17px;height:17px;flex-basis:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .chat-launcher::before,.chat-compose::before{animation:none}
+}
