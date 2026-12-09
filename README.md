@@ -1,6 +1,14 @@
-# Gurpeet Singh — Portfolio
+# Gurpreet Singh — Interactive Portfolio
 
-A responsive personal portfolio built with **React + Vite**.
+A responsive, dark-themed personal portfolio built with **React + Vite**.
+
+## Features
+
+- Responsive hero section with profile photo.
+- Interactive portfolio assistant with About, Skills, Projects, Clients and Contact topics.
+- Character-by-character typing animation for assistant replies.
+- Project cards linking to selected GitHub repositories.
+- No backend or API key required: portfolio responses are local, predefined content.
 
 ## Run locally
 
@@ -16,12 +24,8 @@ npm run build
 npm run preview
 ```
 
-## Customize before publishing
+## Personalize
 
-- Update the email address `hello@example.com` in `src/App.jsx`.
-- Replace the sample project names, descriptions, and links in the `projects` array.
-- The hero profile image currently uses the GitHub avatar URL. Replace its `src` with your own image path when ready.
-
-## Deploy
-
-This project can be deployed on Vercel, Netlify, or GitHub Pages after running `npm run build`.
+- Replace `public/profile.jpg` with the preferred profile photo.
+- Update the skills, profile description and selected projects in `src/App.jsx`.
+- Add a backend only if a future version needs live AI-generated answers or a protected API key.
