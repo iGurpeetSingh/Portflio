@@ -60,6 +60,7 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [dark, setDark] = useState(true);
   const [activeTopic, setActiveTopic] = useState('');
   const [contactModalOpen, setContactModalOpen] = useState(false);
@@ -75,6 +76,43 @@ function App() {
     // Scroll only the conversation viewport; the page and composer stay in place.
     conversation.scrollTop = conversation.scrollHeight;
   }, [messages]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const viewport = window.visualViewport;
+    let restingHeight = viewport?.height || window.innerHeight;
+
+    const syncViewport = () => {
+      const currentViewport = window.visualViewport;
+      const height = currentViewport?.height || window.innerHeight;
+      const offset = currentViewport?.offsetTop || 0;
+      root.style.setProperty('--chat-visual-height', `${Math.round(height)}px`);
+      root.style.setProperty('--chat-visual-offset', `${Math.round(offset)}px`);
+
+      const inputFocused = document.activeElement?.matches('.compose-form input') || false;
+      const isKeyboardOpen = inputFocused && restingHeight - height > 110;
+      if (!inputFocused) restingHeight = height;
+      setKeyboardOpen(previous => previous === isKeyboardOpen ? previous : isKeyboardOpen);
+    };
+
+    const onFocusChange = () => window.requestAnimationFrame(syncViewport);
+    syncViewport();
+    window.addEventListener('resize', syncViewport, { passive: true });
+    viewport?.addEventListener('resize', syncViewport, { passive: true });
+    viewport?.addEventListener('scroll', syncViewport, { passive: true });
+    document.addEventListener('focusin', onFocusChange);
+    document.addEventListener('focusout', onFocusChange);
+
+    return () => {
+      window.removeEventListener('resize', syncViewport);
+      viewport?.removeEventListener('resize', syncViewport);
+      viewport?.removeEventListener('scroll', syncViewport);
+      document.removeEventListener('focusin', onFocusChange);
+      document.removeEventListener('focusout', onFocusChange);
+      root.style.removeProperty('--chat-visual-height');
+      root.style.removeProperty('--chat-visual-offset');
+    };
+  }, []);
 
   useEffect(() => () => window.clearInterval(timerRef.current), []);
 
@@ -147,10 +185,12 @@ function App() {
   );
 
   return (
-    <main className={dark ? `site dark ${messages.length ? 'chat-mode' : ''}` : `site light ${messages.length ? 'chat-mode' : ''}`}>
+    <main className={dark ? `site dark ${messages.length ? 'chat-mode' : ''} ${keyboardOpen ? 'keyboard-open' : ''}` : `site light ${messages.length ? 'chat-mode' : ''} ${keyboardOpen ? 'keyboard-open' : ''}`}>
       <div className="side-word side-left">GURPREET SINGH · WEB DEVELOPER</div>
       <div className="side-word side-right">WEB DEVELOPER · GURPREET SINGH</div>
       <div className="site-frame">
+        {messages.length === 0 ? (
+          <>
         <div className="corner-loader" aria-hidden="true">
           <div className="loader">
             <div className="loader-inner">
@@ -162,7 +202,30 @@ function App() {
             </div>
           </div>
         </div>
-        <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
+            <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
+          </>
+        ) : (
+          <header className="chat-topbar">
+            <div className="chat-topbar-brand">
+              <div className="corner-loader" aria-hidden="true">
+                <div className="loader">
+                  <div className="loader-inner">
+                    <div className="blob b1"/>
+                    <div className="blob b2"/>
+                    <div className="blob b3"/>
+                    <div className="blob b4"/>
+                    <div className="blob b5"/>
+                  </div>
+                </div>
+              </div>
+              <span className="chat-topbar-copy">
+                <b>GURPREET AI</b>
+                <small>PORTFOLIO ASSISTANT <i/> ONLINE</small>
+              </span>
+            </div>
+            <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
+          </header>
+        )}
 
         {messages.length === 0 && (
         <section className="landing">
@@ -190,10 +253,6 @@ function App() {
 
         {messages.length > 0 && (
           <section className="chat-section">
-            <div className="chat-header">
-              <div className="chat-heading"><span className="chat-avatar"><Sparkles size={17}/></span><span><b>GURPREET SINGH</b><small>PORTFOLIO ASSISTANT <i/> ONLINE</small></span></div>
-              <span className="chat-session-label">PORTFOLIO CHAT</span>
-            </div>
             <div className="conversation" ref={conversationRef}>
               <div className="welcome-copy">
                 <p>Hi there! I'm <strong>Gurpreet Singh</strong>!</p>
