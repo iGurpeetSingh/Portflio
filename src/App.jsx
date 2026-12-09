@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github, Code2, Sparkles, Send, UserRound, Layers3, Mail, Users, Moon, Sun, Quote, MapPin, BriefcaseBusiness, X } from 'lucide-react';
+import { ArrowUpRight, Github, Code2, Sparkles, Send, UserRound, Layers3, Mail, Users, Moon, Sun, Quote, X } from 'lucide-react';
 
 const projects = [
   { name: 'Minex Network', tag: 'Blockchain · Web3', description: 'A dark-themed blockchain experience focused on RWA tokenization, MIRA-20 and community revenue sharing.', href: 'https://github.com/gaurisingh7878/MinexNetwork' },
@@ -23,31 +23,11 @@ const topics = [
 ];
 
 const answerBank = {
-  about: {
-    title: 'ABOUT ME',
-    text: "Hi! I'm Gurpreet Singh, a web developer who enjoys building modern, responsive websites and interactive user interfaces. I mainly work with React.js, JavaScript and Tailwind CSS, and I like turning ideas into polished digital experiences.",
-    bullets: ['Web Developer', 'Frontend-focused', 'Responsive website design', 'Based in India']
-  },
-  skills: {
-    title: 'SKILLS & TECHNOLOGIES',
-    text: 'These are the tools and technologies I have worked with across my web projects.',
-    kind: 'skills'
-  },
-  projects: {
-    title: 'MY PROJECTS',
-    text: "Here are selected projects from my work. Open a project to visit its GitHub repository.",
-    kind: 'projects'
-  },
-  clients: {
-    title: 'WORK & COLLABORATION',
-    text: "I've worked on different kinds of web experiences, including business websites, event-management pages, education interfaces and blockchain/crypto projects. I'm interested in collaborating on thoughtful frontend and website projects.",
-    bullets: ['Business websites', 'Event & marketing websites', 'Education interfaces', 'Blockchain & crypto interfaces']
-  },
-  contact: {
-    title: 'CONTACT',
-    text: "Want to discuss a website or a collaboration? You can reach me through GitHub. Send a message with a short description of your project.",
-    kind: 'contact'
-  }
+  about: { title: 'ABOUT ME', text: "Hi! I'm Gurpreet Singh, a web developer who enjoys building modern, responsive websites and interactive user interfaces. I mainly work with React.js, JavaScript and Tailwind CSS, and I like turning ideas into polished digital experiences.", bullets: ['Web Developer', 'Frontend-focused', 'Responsive website design', 'Based in India'] },
+  skills: { title: 'SKILLS & TECHNOLOGIES', text: 'These are the tools and technologies I have worked with across my web projects.', kind: 'skills' },
+  projects: { title: 'MY PROJECTS', text: 'Here are selected projects from my work. Open a project to visit its GitHub repository.', kind: 'projects' },
+  clients: { title: 'WORK & COLLABORATION', text: "I've worked on different kinds of web experiences, including business websites, event-management pages, education interfaces and blockchain/crypto projects. I'm interested in collaborating on thoughtful frontend and website projects.", bullets: ['Business websites', 'Event & marketing websites', 'Education interfaces', 'Blockchain & crypto interfaces'] },
+  contact: { title: 'CONTACT', text: "Want to discuss a website or a collaboration? You can reach me through GitHub. Send a message with a short description of your project.", kind: 'contact' }
 };
 
 function answerFor(query) {
@@ -57,54 +37,70 @@ function answerFor(query) {
   if (/project|work|portfolio|github|website|built|made/.test(q)) return answerBank.projects;
   if (/client|collaborat|hire|freelance|experience/.test(q)) return answerBank.clients;
   if (/contact|email|phone|reach|connect/.test(q)) return answerBank.contact;
-  return {
-    title: 'LET ME HELP YOU',
-    text: "You can ask me about Gurpreet's background, skills, projects, collaboration or contact details. Choose one of the topics below to explore the portfolio.",
-    bullets: ['About Me', 'Skills', 'Projects', 'Clients', 'Contact']
-  };
+  return { title: 'LET ME HELP YOU', text: "You can ask me about Gurpreet's background, skills, projects, collaboration or contact details. Choose one of the topics below to explore the portfolio.", bullets: ['About Me', 'Skills', 'Projects', 'Clients', 'Contact'] };
 }
 
 function App() {
-  const [chatOpen, setChatOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [dark, setDark] = useState(true);
   const [activeTopic, setActiveTopic] = useState('');
+  const chatSectionRef = useRef(null);
   const chatEndRef = useRef(null);
   const timerRef = useRef(null);
   const nextId = useRef(1);
+  const scrollAfterSendRef = useRef(false);
 
   useEffect(() => {
-    if (chatOpen && chatEndRef.current) chatEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, chatOpen]);
+    if (scrollAfterSendRef.current && chatSectionRef.current) {
+      scrollAfterSendRef.current = false;
+      chatSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [messages.length]);
+
+  useEffect(() => {
+    if (!typing && messages.length && chatEndRef.current) {
+      chatEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [typing]);
 
   useEffect(() => () => window.clearInterval(timerRef.current), []);
 
   const sendMessage = (value) => {
     const question = value.trim();
     if (!question || typing) return;
-    setChatOpen(true);
     const response = answerFor(question);
     const userId = nextId.current++;
     const assistantId = nextId.current++;
-    setMessages(prev => [...prev, { id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', fullText: response.text, response, title: response.title }]);
+    scrollAfterSendRef.current = messages.length === 0;
+    setMessages(prev => [...prev, { id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', response, title: response.title }]);
     setInput('');
     setTyping(true);
     setActiveTopic(response.title);
     let cursor = 0;
     window.clearInterval(timerRef.current);
     timerRef.current = window.setInterval(() => {
-      cursor = Math.min(cursor + 2, response.text.length);
+      cursor = Math.min(cursor + 1, response.text.length);
       setMessages(prev => prev.map(message => message.id === assistantId ? { ...message, text: response.text.slice(0, cursor), complete: cursor === response.text.length } : message));
       if (cursor >= response.text.length) {
         window.clearInterval(timerRef.current);
         setTyping(false);
       }
-    }, 24);
+    }, 22);
   };
 
-  const startChat = (topic) => sendMessage(topic);
+  const renderComposer = (compact = false) => (
+    <div className={compact ? 'chat-compose' : 'chat-launcher'}>
+      <form className={compact ? 'compose-form' : 'launcher-form'} onSubmit={event => { event.preventDefault(); sendMessage(input); }}>
+        <input value={input} onChange={event => setInput(event.target.value)} placeholder={compact ? 'Type your message here...' : 'Try about, skills, or projects...'} aria-label="Ask about Gurpreet" />
+        <button type="submit" disabled={!input.trim() || typing} aria-label="Send message">{compact ? <Send size={18}/> : <ArrowUpRight size={21}/>}</button>
+      </form>
+      <div className={compact ? 'compose-topics' : 'launcher-topics'}>
+        {topics.map(({ label, key, icon: Icon }) => <button className={compact && activeTopic === answerBank[key].title ? 'selected' : ''} key={key} onClick={() => sendMessage(key)} disabled={typing}><Icon size={14}/>{label}</button>)}
+      </div>
+    </div>
+  );
 
   return (
     <main className={dark ? 'site dark' : 'site light'}>
@@ -113,45 +109,38 @@ function App() {
       <div className="site-frame">
         <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
 
-        {!chatOpen ? (
-          <section className="landing">
-            <div className="greeting-pill">Hello!<i>〃</i></div>
-            <h1>I'm <span>Gurpreet,</span><br/>Web Developer</h1>
-            <div className="landing-stage">
-              <div className="testimonial">
-                <Quote size={25} fill="currentColor"/>
-                <p>Passionate about creating modern websites, thoughtful interfaces and digital experiences that make ideas feel real.</p>
-                <strong>Gurpreet Singh · Web Developer</strong>
-              </div>
-              <div className="portrait-area">
-                <div className="portrait-disc"/>
-                <img className="hero-portrait" src="/profile.jpg" alt="Gurpreet Singh portrait"/>
-              </div>
-              <div className="hero-cta">
-                <button className="hero-button filled" onClick={() => startChat('about')}>More About Me</button>
-                <button className="hero-button bordered" onClick={() => startChat('projects')}>See My Work</button>
-              </div>
+        <section className="landing">
+          <div className="greeting-pill">Hello!<i>〃</i></div>
+          <h1>I'm <span>Gurpreet,</span><br/>Web Developer</h1>
+          <div className="landing-stage">
+            <div className="testimonial">
+              <Quote size={25} fill="currentColor"/>
+              <p>Passionate about creating modern websites, thoughtful interfaces and digital experiences that make ideas feel real.</p>
+              <strong>Gurpreet Singh · Web Developer</strong>
             </div>
-            <div className="chat-launcher">
-              <form className="launcher-form" onSubmit={event => { event.preventDefault(); sendMessage(input); }}>
-                <input value={input} onChange={event => setInput(event.target.value)} placeholder="Try about, skills, or projects..." aria-label="Ask about Gurpreet"/>
-                <button type="submit" disabled={!input.trim()} aria-label="Start chat"><ArrowUpRight size={21}/></button>
-              </form>
-              <div className="launcher-topics">{topics.map(({label,key,icon:Icon}) => <button key={key} onClick={() => startChat(key)}><Icon size={14}/>{label}</button>)}</div>
+            <div className="portrait-area">
+              <div className="portrait-disc"/>
+              <img className="hero-portrait" src="/profile.jpg" alt="Gurpreet Singh portrait"/>
             </div>
-            <div className="landing-hint"><span>☏</span> You can ask me about : about · skills · projects · clients · contact</div>
-          </section>
-        ) : (
-          <section className="chat-screen">
+            <div className="hero-cta">
+              <button className="hero-button filled" onClick={() => sendMessage('about')}>More About Me</button>
+              <button className="hero-button bordered" onClick={() => sendMessage('projects')}>See My Work</button>
+            </div>
+          </div>
+          {renderComposer(false)}
+          <div className="landing-hint"><span>☏</span> You can ask me about : about · skills · projects · clients · contact</div>
+        </section>
+
+        {messages.length > 0 && (
+          <section className="chat-section" ref={chatSectionRef}>
             <div className="chat-header">
               <div className="chat-heading"><span className="chat-avatar"><Sparkles size={17}/></span><span><b>GURPREET SINGH</b><small>PORTFOLIO ASSISTANT <i/> ONLINE</small></span></div>
-              <button className="back-home" onClick={() => { setChatOpen(false); setMessages([]); setActiveTopic(''); }}><X size={16}/> Close chat</button>
+              <span className="chat-session-label">PORTFOLIO CHAT</span>
             </div>
             <div className="conversation">
               <div className="welcome-copy">
                 <p>Hi there! I'm <strong>Gurpreet Singh</strong>!</p>
-                <p>Please use the following commands to learn more about my journey:</p>
-                <strong>about, skills, projects, clients, contact.</strong>
+                <p>Ask me about my journey, skills, projects or how we can work together.</p>
               </div>
               {messages.map(message => (
                 <div className={`chat-line ${message.role}`} key={message.id}>
@@ -175,13 +164,7 @@ function App() {
               {typing && <div className="typing-status"><span/><span/><span/> Gurpreet is typing...</div>}
               <div ref={chatEndRef}/>
             </div>
-            <div className="chat-compose">
-              <form className="compose-form" onSubmit={event => { event.preventDefault(); sendMessage(input); }}>
-                <input value={input} onChange={event => setInput(event.target.value)} placeholder="Type your message here..." aria-label="Type your message"/>
-                <button type="submit" disabled={!input.trim() || typing} aria-label="Send message"><Send size={18}/></button>
-              </form>
-              <div className="compose-topics">{topics.map(({label,key,icon:Icon}) => <button className={activeTopic === answerBank[key].title ? 'selected' : ''} key={key} onClick={() => sendMessage(key)} disabled={typing}><Icon size={14}/>{label}</button>)}</div>
-            </div>
+            {renderComposer(true)}
           </section>
         )}
       </div>
