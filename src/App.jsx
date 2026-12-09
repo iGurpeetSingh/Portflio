@@ -9,9 +9,26 @@ const projects = [
 ];
 
 const skills = [
-  { group: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS', 'Vite'] },
-  { group: 'UI & Motion', items: ['Responsive Design', 'Framer Motion', 'AOS', 'Swiper', 'Lottie'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'VS Code'] },
+  { group: 'Frontend', items: [
+    { name: 'HTML5', slug: 'html5', color: 'E34F26' },
+    { name: 'CSS3', slug: 'css3', color: '1572B6' },
+    { name: 'JavaScript', slug: 'javascript', color: 'F7DF1E' },
+    { name: 'React.js', slug: 'react', color: '61DAFB' },
+    { name: 'Tailwind CSS', slug: 'tailwindcss', color: '06B6D4' },
+    { name: 'Vite', slug: 'vite', color: '646CFF' },
+  ]},
+  { group: 'UI & Motion', items: [
+    { name: 'Responsive Design', short: 'UI', color: '#6C9EFF' },
+    { name: 'Framer Motion', slug: 'framer', color: '0055FF' },
+    { name: 'AOS', short: 'AOS', color: '#FF9F43' },
+    { name: 'Swiper', slug: 'swiper', color: '6332F6' },
+    { name: 'Lottie', slug: 'lottiefiles', color: '00DDB3' },
+  ]},
+  { group: 'Tools', items: [
+    { name: 'Git', slug: 'git', color: 'F05032' },
+    { name: 'GitHub', slug: 'github', color: 'F0F6FC' },
+    { name: 'VS Code', slug: 'visualstudiocode', color: '007ACC' },
+  ]},
 ];
 
 const topics = [
@@ -147,7 +164,7 @@ function App() {
                         <div className="answer-title">{message.title}</div>
                         <p>{message.text}{!message.complete && <span className="typing-caret">▋</span>}</p>
                         {message.complete && message.response.bullets && <ul className="answer-bullets">{message.response.bullets.map(item => <li key={item}>{item}</li>)}</ul>}
-                        {message.complete && message.response.kind === 'skills' && <div className="skill-groups">{skills.map(group => <div className="skill-group" key={group.group}><h4>{group.group}</h4><div>{group.items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div>}
+                        {message.complete && message.response.kind === 'skills' && <div className="skill-groups">{skills.map(group => <div className="skill-group" key={group.group}><h4>{group.group}</h4><div>{group.items.map(item => <span className="skill-chip" key={item.name}>{item.slug ? <img src={`https://cdn.simpleicons.org/${item.slug}/${item.color}`} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = 'none'; }} /> : <span className="skill-fallback" style={{ backgroundColor: item.color }}>{item.short}</span>}<span>{item.name}</span></span>)}</div></div>)}</div>}
                         {message.complete && message.response.kind === 'projects' && <div className="chat-projects">{projects.map((project, index) => <a href={project.href} target="_blank" rel="noreferrer" className="chat-project" key={project.name}><span className="project-no">0{index + 1}</span><span><b>{project.name}</b><small>{project.tag}</small><em>{project.description}</em></span><ArrowUpRight size={17}/></a>)}</div>}
                         {message.complete && message.response.kind === 'contact' && <a className="github-contact" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer"><Github size={16}/> github.com/iGurpeetSingh <ArrowUpRight size={14}/></a>}
                       </div>
