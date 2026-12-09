@@ -44,7 +44,7 @@ const answerBank = {
   skills: { title: 'SKILLS & TECHNOLOGIES', text: 'These are the tools and technologies I have worked with across my web projects.', kind: 'skills' },
   projects: { title: 'MY PROJECTS', text: 'Here are selected projects from my work. Open a project to visit its GitHub repository.', kind: 'projects' },
   clients: { title: 'WORK & COLLABORATION', text: "I've worked on different kinds of web experiences, including business websites, event-management pages, education interfaces and blockchain/crypto projects. I'm interested in collaborating on thoughtful frontend and website projects.", bullets: ['Business websites', 'Event & marketing websites', 'Education interfaces', 'Blockchain & crypto interfaces'] },
-  contact: { title: 'CONTACT', text: "Want to discuss a website or a collaboration? You can reach me through GitHub. Send a message with a short description of your project.", kind: 'contact' }
+  contact: { title: 'LET’S CONNECT', text: "I’m always open to new projects, creative ideas and opportunities. Feel free to get in touch through GitHub or send me a message using the contact form below.", kind: 'contact' }
 };
 
 function answerFor(query) {
@@ -63,6 +63,9 @@ function App() {
   const [typing, setTyping] = useState(false);
   const [dark, setDark] = useState(true);
   const [activeTopic, setActiveTopic] = useState('');
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [contactNotice, setContactNotice] = useState('');
   const timerRef = useRef(null);
   const nextId = useRef(1);
   const conversationRef = useRef(null);
@@ -177,7 +180,23 @@ function App() {
                         {message.complete && message.response.bullets && <ul className="answer-bullets">{message.response.bullets.map(item => <li key={item}>{item}</li>)}</ul>}
                         {message.complete && message.response.kind === 'skills' && <div className="skill-groups">{skills.map(group => <div className="skill-group" key={group.group}><h4>{group.group}</h4><div>{group.items.map(item => <span className="skill-chip" key={item.name}>{item.slug ? <img src={`https://cdn.simpleicons.org/${item.slug}/${item.color}`} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = 'none'; }} /> : <span className="skill-fallback" style={{ backgroundColor: item.color }}>{item.short}</span>}<span>{item.name}</span></span>)}</div></div>)}</div>}
                         {message.complete && message.response.kind === 'projects' && <div className="chat-projects">{projects.map((project, index) => <a href={project.href} target="_blank" rel="noreferrer" className="chat-project" key={project.name}><span className="project-no">0{index + 1}</span><span><b>{project.name}</b><small>{project.tag}</small><em>{project.description}</em></span><ArrowUpRight size={17}/></a>)}</div>}
-                        {message.complete && message.response.kind === 'contact' && <a className="github-contact" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer"><Github size={16}/> github.com/iGurpeetSingh <ArrowUpRight size={14}/></a>}
+                        {message.complete && message.response.kind === 'contact' && (
+                          <div className="contact-card">
+                            <a className="contact-profile-link" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer">
+                              <span className="contact-social-icon"><Github size={18}/></span>
+                              <span><small>GITHUB</small><b>@iGurpeetSingh</b></span>
+                              <ArrowUpRight size={17}/>
+                            </a>
+                            <div className="contact-actions">
+                              <button type="button" className="contact-action primary" onClick={() => { setContactNotice(''); setContactModalOpen(true); }}>
+                                <Mail size={16}/> Send Me a Message
+                              </button>
+                              <button type="button" className="contact-action secondary" onClick={() => sendMessage('projects')}>
+                                View Projects <ArrowUpRight size={15}/>
+                              </button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </>
                   )}
@@ -187,6 +206,44 @@ function App() {
             </div>
             {renderComposer(true)}
           </section>
+        )}
+
+        {contactModalOpen && (
+          <div className="contact-modal-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setContactModalOpen(false); }}>
+            <section className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+              <div className="contact-modal-glow" aria-hidden="true"/>
+              <div className="contact-modal-heading">
+                <div>
+                  <span className="modal-eyebrow">GURPREET SINGH · CONTACT</span>
+                  <h2 id="contact-modal-title">Feel free to drop me a message</h2>
+                  <p>Share a little about your idea or project.</p>
+                </div>
+                <button type="button" className="modal-close" aria-label="Close contact form" onClick={() => setContactModalOpen(false)}><X size={19}/></button>
+              </div>
+              <form className="contact-modal-form" onSubmit={event => {
+                event.preventDefault();
+                setContactNotice('The form is ready, but message delivery is not connected yet. Add a receiving email or form endpoint to receive submissions.');
+              }}>
+                <label>
+                  <span>Name</span>
+                  <input required name="name" autoComplete="name" placeholder="Your name" value={contactForm.name} onChange={event => setContactForm(prev => ({ ...prev, name: event.target.value }))}/>
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input required type="email" name="email" autoComplete="email" placeholder="you@example.com" value={contactForm.email} onChange={event => setContactForm(prev => ({ ...prev, email: event.target.value }))}/>
+                </label>
+                <label>
+                  <span>Message</span>
+                  <textarea required name="message" rows="5" placeholder="Tell me about your project..." value={contactForm.message} onChange={event => setContactForm(prev => ({ ...prev, message: event.target.value }))}/>
+                </label>
+                {contactNotice && <p className="contact-form-notice" role="status">{contactNotice}</p>}
+                <div className="contact-modal-footer">
+                  <span><i/> YOUR MESSAGE STARTS HERE</span>
+                  <button type="submit" className="modal-submit"><Send size={16}/> Send Message</button>
+                </div>
+              </form>
+            </section>
+          </div>
         )}
       </div>
       <footer className="site-footer"><span>© {new Date().getFullYear()} GURPREET SINGH</span><span>DESIGNED WITH <b>✦</b> & BUILT FOR THE WEB</span></footer>
