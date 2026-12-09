@@ -44,22 +44,16 @@ const topics = [
   { label: 'Contact', key: 'contact', icon: Mail },
 ];
 
-const answerBank = {
-  about: { title: 'ABOUT ME', text: "Hi! I'm Gurpreet Singh, a web developer who enjoys building modern, responsive websites and interactive user interfaces. I mainly work with React.js, JavaScript and Tailwind CSS, and I like turning ideas into polished digital experiences.", bullets: ['Web Developer', 'Frontend-focused', 'Responsive website design', 'Based in India'] },
-  skills: { title: 'SKILLS & TECHNOLOGIES', text: 'These are the tools and technologies I have worked with across my web projects.', kind: 'skills' },
-  projects: { title: 'MY PROJECTS', text: 'Here are selected projects from my work. Open a project to visit its GitHub repository.', kind: 'projects' },
-  clients: { title: 'WORK & COLLABORATION', text: "I've worked on different kinds of web experiences, including business websites, event-management pages, education interfaces and blockchain/crypto projects. I'm interested in collaborating on thoughtful frontend and website projects.", bullets: ['Business websites', 'Event & marketing websites', 'Education interfaces', 'Blockchain & crypto interfaces'] },
-  contact: { title: 'LET’S CONNECT', text: "I’m always open to new projects, creative ideas and opportunities. Feel free to get in touch through GitHub or send me a message using the contact form below.", kind: 'contact' }
-};
-
-function answerFor(query) {
-  const q = query.toLowerCase();
-  if (/about|who are|who is|introduc|yourself|gurpreet|gauri/.test(q)) return answerBank.about;
-  if (/skill|stack|language|technology|tech|know/.test(q)) return answerBank.skills;
-  if (/project|work|portfolio|github|website|built|made/.test(q)) return answerBank.projects;
-  if (/client|collaborat|hire|freelance|experience/.test(q)) return answerBank.clients;
-  if (/contact|email|phone|reach|connect/.test(q)) return answerBank.contact;
-  return { title: 'LET ME HELP YOU', text: "You can ask me about Gurpreet's background, skills, projects, collaboration or contact details. Choose one of the topics below to explore the portfolio.", bullets: ['About Me', 'Skills', 'Projects', 'Clients', 'Contact'] };
+function getTopicPresentation(query) {
+  const q = query.toLowerCase().trim();
+  if (/^(about|about me|who are you|who is gurpreet|introduce yourself)$/.test(q) || /tell me about gurpreet|about gurpreet/.test(q)) {
+    return { title: 'ABOUT ME', kind: 'about', bullets: ['Web Developer', 'Frontend-focused', 'Responsive website design', 'Based in India'] };
+  }
+  if (/^(skills?|my skills|tech stack|technologies)$/.test(q) || /what (are|is) (your|his) skills|which technologies/.test(q)) return { title: 'SKILLS & TECHNOLOGIES', kind: 'skills' };
+  if (/^(projects?|my projects|show projects|show my work)$/.test(q) || /which projects|tell me about (your|his) projects/.test(q)) return { title: 'MY PROJECTS', kind: 'projects' };
+  if (/^(clients?|collaboration)$/.test(q) || /hire|freelance|collaborat/.test(q)) return { title: 'WORK & COLLABORATION', kind: 'clients', bullets: ['Business websites', 'Event & marketing websites', 'Education interfaces', 'Blockchain & crypto interfaces'] };
+  if (/^(contact|contact me)$/.test(q) || /email|phone|reach you|contact details/.test(q)) return { title: 'LET’S CONNECT', kind: 'contact' };
+  return { title: 'GURPREET AI', kind: null };
 }
 
 function App() {
@@ -84,27 +78,60 @@ function App() {
 
   useEffect(() => () => window.clearInterval(timerRef.current), []);
 
-  const sendMessage = (value) => {
+  const sendMessage = async (value) => {
     const question = value.trim();
     if (!question || typing) return;
-    const response = answerFor(question);
+    const presentation = getTopicPresentation(question);
     const userId = nextId.current++;
     const assistantId = nextId.current++;
-    // Append each question/answer as a separate chat exchange.
-    setMessages(prev => [...prev, { id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', response, title: response.title }]);
+    const previousHistory = messages
+      .filter(message => (message.role === 'user' || message.role === 'assistant') && message.text)
+      .slice(-12)
+      .map(message => ({ role: message.role, content: message.text }));
+
+    setMessages(prev => [...prev,
+      { id: userId, role: 'user', text: question, complete: true },
+      { id: assistantId, role: 'assistant', text: '', title: presentation.title, response: presentation, complete: false }
+    ]);
     setInput('');
     setTyping(true);
-    setActiveTopic(response.title);
+    setActiveTopic(presentation.title);
+
+    let reply = '';
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [...previousHistory, { role: 'user', content: question }]
+        })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || 'The AI service could not answer right now. Please try again.');
+      }
+      reply = typeof payload.reply === 'string' ? payload.reply.trim() : '';
+      if (!reply) throw new Error('The AI returned an empty reply. Please try again.');
+    } catch (error) {
+      reply = error.message || 'I could not connect to the AI service. Please try again in a moment.';
+    }
+
     let cursor = 0;
     window.clearInterval(timerRef.current);
-    timerRef.current = window.setInterval(() => {
-      cursor = Math.min(cursor + 1, response.text.length);
-      setMessages(prev => prev.map(message => message.id === assistantId ? { ...message, text: response.text.slice(0, cursor), complete: cursor === response.text.length } : message));
-      if (cursor >= response.text.length) {
-        window.clearInterval(timerRef.current);
-        setTyping(false);
-      }
-    }, 22);
+    await new Promise(resolve => {
+      timerRef.current = window.setInterval(() => {
+        cursor = Math.min(cursor + 2, reply.length);
+        setMessages(prev => prev.map(message => message.id === assistantId
+          ? { ...message, text: reply.slice(0, cursor), complete: cursor === reply.length }
+          : message
+        ));
+        if (cursor >= reply.length) {
+          window.clearInterval(timerRef.current);
+          setTyping(false);
+          resolve();
+        }
+      }, 16);
+    });
   };
 
   const renderComposer = (compact = false) => (
@@ -114,7 +141,7 @@ function App() {
         <button type="submit" disabled={!input.trim() || typing} aria-label="Send message">{compact ? <Send size={18}/> : <ArrowUpRight size={21}/>}</button>
       </form>
       <div className={compact ? 'compose-topics' : 'launcher-topics'}>
-        {topics.map(({ label, key, icon: Icon }) => <button className={compact && activeTopic === answerBank[key].title ? 'selected' : ''} key={key} onClick={() => sendMessage(key)} disabled={typing}><Icon size={14}/>{label}</button>)}
+        {topics.map(({ label, key, icon: Icon }) => <button className={compact && activeTopic === getTopicPresentation(key).title ? 'selected' : ''} key={key} onClick={() => sendMessage(key)} disabled={typing}><Icon size={14}/>{label}</button>)}
       </div>
     </div>
   );
