@@ -373,3 +373,77 @@ button>*{
 @media(prefers-reduced-motion:reduce){
   button::before{animation:none}
 }
+
+
+/* Small always-running fluid loader in the upper-left brand area. */
+.corner-loader{
+  position:absolute;
+  top:13px;
+  left:23px;
+  z-index:4;
+  width:72px;
+  height:72px;
+  pointer-events:none;
+  user-select:none;
+}
+.corner-loader .loader{
+  --c1:#ffbf48;
+  --c2:#be4a1d;
+  --t:2s;
+  position:relative;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  transform:scale(.70);
+  transform-origin:top left;
+  box-shadow:0 0 25px 0 #ffbf4780,0 20px 50px 0 #bf4a1d80;
+  animation:corner-loader-colorize calc(var(--t) * 3) ease-in-out infinite;
+  overflow:hidden;
+}
+.corner-loader .loader::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border-top:1px solid var(--c1);
+  border-bottom:1px solid var(--c2);
+  background:linear-gradient(180deg,#ffbf4740,#bf4a1d80);
+  box-shadow:inset 0 10px 10px 0 #ffbf4780,inset 0 -10px 10px 0 #bf4a1d80;
+}
+.corner-loader .loader-inner{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  overflow:hidden;
+  filter:blur(4px) contrast(14);
+}
+.corner-loader .blob{
+  position:absolute;
+  border-radius:42%;
+  background:linear-gradient(180deg,var(--c1) 30%,var(--c2) 70%);
+}
+.corner-loader .b1{width:44px;height:44px;top:12px;left:28px;transform-origin:50% 130%;animation:corner-loader-spin var(--t) linear infinite reverse}
+.corner-loader .b2{width:40px;height:40px;top:18px;left:30px;transform-origin:50% -30%;animation:corner-loader-spin var(--t) linear infinite;animation-delay:calc(var(--t) / -3)}
+.corner-loader .b3{width:30px;height:30px;top:28px;left:35px;transform-origin:-30% -10%;animation:corner-loader-spin var(--t) linear infinite reverse}
+.corner-loader .b4{width:28px;height:28px;top:30px;left:36px;transform-origin:-30% -10%;animation:corner-loader-spin var(--t) linear infinite reverse;animation-delay:calc(var(--t) / -2)}
+.corner-loader .b5{width:30px;height:30px;top:28px;left:35px;transform-origin:130% -10%;animation:corner-loader-spin var(--t) linear infinite}
+@keyframes corner-loader-spin{to{transform:rotate(360deg)}}
+@keyframes corner-loader-colorize{
+  0%{filter:hue-rotate(0deg)}
+  20%{filter:hue-rotate(-30deg)}
+  40%{filter:hue-rotate(-60deg)}
+  60%{filter:hue-rotate(-90deg)}
+  80%{filter:hue-rotate(-45deg)}
+  100%{filter:hue-rotate(0deg)}
+}
+@media(max-width:620px){
+  .corner-loader{top:12px;left:14px;width:56px;height:56px}
+  .corner-loader .loader{transform:scale(.55)}
+}
+@media(max-width:370px){
+  .corner-loader{top:10px;left:10px;transform:scale(.88);transform-origin:top left}
+}
+@media(prefers-reduced-motion:reduce){
+  .corner-loader .loader,.corner-loader .blob{animation:none!important}
+  .corner-loader .loader-inner{filter:blur(3px) contrast(10)}
+}
