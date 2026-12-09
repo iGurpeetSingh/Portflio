@@ -207,16 +207,8 @@ function App() {
         ) : (
           <header className="chat-topbar">
             <div className="chat-topbar-brand">
-              <div className="corner-loader" aria-hidden="true">
-                <div className="loader">
-                  <div className="loader-inner">
-                    <div className="blob b1"/>
-                    <div className="blob b2"/>
-                    <div className="blob b3"/>
-                    <div className="blob b4"/>
-                    <div className="blob b5"/>
-                  </div>
-                </div>
+              <div className="corner-loader">
+                <img src="/chat-avatar-agent.webp" alt="Gurpreet AI profile" />
               </div>
               <span className="chat-topbar-copy">
                 <b>GURPREET AI</b>
