@@ -266,7 +266,7 @@ function App() {
                     <div className="user-bubble">{message.text}</div>
                   ) : (
                     <>
-                      <div className="mini-avatar"><img src="/chat-avatar-agent.webp" alt="Gurpreet AI" loading="eager" decoding="async" onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/chat-avatar.jpg"; }}/></div>
+                      <div className="mini-avatar"><img src="/chat-avatar-agent-v2.webp" alt="Gurpreet AI" loading="eager" decoding="async" onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/chat-avatar.jpg"; }}/></div>
                       <div className="assistant-answer">
                         <div className="answer-title">{message.title}</div>
                         <p>{message.text}{!message.complete && <span className="typing-caret">▋</span>}</p>
