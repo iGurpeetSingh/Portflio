@@ -1133,3 +1133,88 @@ body{overscroll-behavior:none}
   .site.chat-mode .chat-topbar .corner-loader .loader{transform:scale(.39)}
   .site.chat-mode.keyboard-open .chat-topbar .corner-loader .loader{transform:scale(.32)}
 }
+
+
+/* Compact layered theme switch, inspired by the supplied Uiverse button. */
+.theme-toggle{
+  --primary:90,210,220;
+  --secondary:32,105,120;
+  position:absolute;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:0!important;
+  border-radius:50%;
+  outline:3px solid rgba(var(--primary),.24);
+  outline-offset:1px;
+  background:transparent!important;
+  color:#fff;
+  overflow:visible;
+  transform:none;
+  transition:outline-color .22s ease,filter .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.site.light .theme-toggle{
+  --primary:255,190,64;
+  --secondary:160,92,22;
+}
+.theme-toggle::before,
+.theme-toggle::after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+}
+.theme-toggle .back{
+  position:absolute!important;
+  inset:0;
+  z-index:0!important;
+  border-radius:50%;
+  background:rgb(var(--secondary));
+  transition:background .22s ease;
+}
+.theme-toggle .front{
+  position:absolute!important;
+  inset:0;
+  z-index:2!important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(var(--secondary),.92);
+  border-radius:50%;
+  background:linear-gradient(0deg,rgba(var(--primary),.72) 15%,rgb(var(--primary)) 72%);
+  color:#172127;
+  box-shadow:0 4px 10px rgba(var(--secondary),.32);
+  transform:translateY(-12%);
+  transition:transform .16s ease,background .22s ease,box-shadow .16s ease,color .22s ease;
+}
+.theme-toggle:hover{
+  outline-color:rgba(var(--primary),.42);
+  filter:brightness(1.06);
+  transform:none;
+}
+.theme-toggle:active .front,
+.theme-toggle[aria-pressed="true"]:active .front{
+  transform:translateY(0);
+  box-shadow:none;
+}
+.theme-toggle:focus-visible{
+  outline:3px solid rgba(var(--primary),.5);
+  outline-offset:3px;
+}
+.site.chat-mode .chat-topbar .theme-toggle{
+  width:36px;
+  height:36px;
+  flex-basis:36px;
+}
+@media(max-width:620px){
+  .site.chat-mode .chat-topbar .theme-toggle{
+    width:34px;
+    height:34px;
+    flex-basis:34px;
+  }
+  .site.chat-mode.keyboard-open .chat-topbar .theme-toggle{
+    width:31px;
+    height:31px;
+    flex-basis:31px;
+  }
+}
