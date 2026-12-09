@@ -1,69 +1,150 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Github, Code2, Sparkles, Send, UserRound, X, Layers3, Mail, ChevronRight } from 'lucide-react';
 
-const skills = ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Responsive Web Design', 'CSS Animations', 'Git', 'GitHub', 'VS Code'];
+const projects = [
+  { name: 'Minex Network', tag: 'Blockchain • Web3', description: 'A dark-themed blockchain and RWA tokenization web experience.', href: 'https://github.com/iGurpeetSingh/MinexNetwork' },
+  { name: 'Crypto', tag: 'Crypto • Web Design', description: 'A cryptocurrency website project focused on a modern digital experience.', href: 'https://github.com/iGurpeetSingh/Crypto' },
+  { name: 'Coaching Test Preparation', tag: 'Education • Web App', description: 'A coaching and test-preparation website project.', href: 'https://github.com/iGurpeetSingh/Coaching-test-preparation' },
+  { name: 'GridNova', tag: 'Web Project', description: 'A web project from my GitHub workspace. Open the repository to explore the code.', href: 'https://github.com/iGurpeetSingh/GridNova' },
+];
+
+const skills = ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS', 'GSAP', 'Vite', 'Git', 'GitHub', 'Responsive Design'];
+
+const responses = {
+  about: {
+    title: 'ABOUT ME',
+    text: "Hey! I'm Gurpreet Singh — a Web Designer and Frontend Developer. I enjoy turning ideas into clean, modern and responsive digital experiences. I work with modern frontend tools and focus on interfaces that look great on mobile and desktop.",
+    facts: ['Frontend Developer', 'Web Designing', 'Responsive UI', 'Creative interfaces']
+  },
+  skills: {
+    title: 'MY SKILLS',
+    text: 'Here are the technologies and tools I work with to build websites and interactive user interfaces.',
+    skills: true
+  },
+  projects: {
+    title: 'SELECTED PROJECTS',
+    text: "Here are some projects from my GitHub workspace. Choose any project to explore its repository and see the work.",
+    projects: true
+  },
+  clients: {
+    title: 'COLLABORATION',
+    text: "I'm open to collaborating on creative website ideas, frontend development and responsive web experiences. If you have a project in mind, let's connect.",
+    facts: ['Website development', 'Frontend UI', 'Responsive design', 'Creative collaboration']
+  },
+  contact: {
+    title: 'LET’S CONNECT',
+    text: 'You can explore my work on GitHub or reach out to discuss a website, collaboration or project opportunity.',
+    contact: true
+  }
+};
+
+function getResponse(value) {
+  const q = value.toLowerCase();
+  if (/(about|who are|introduce|yourself|guri|gurpreet)/.test(q)) return responses.about;
+  if (/(skill|stack|language|technology|tech)/.test(q)) return responses.skills;
+  if (/(project|work|portfolio|github)/.test(q)) return responses.projects;
+  if (/(client|collaborat|hire|freelance)/.test(q)) return responses.clients;
+  if (/(contact|email|connect|reach)/.test(q)) return responses.contact;
+  return { title: 'ASK ME ANYTHING', text: "I can help you explore Gurpreet's portfolio. Try one of these topics: About, Skills, Projects, Clients or Contact.", facts: ['About', 'Skills', 'Projects', 'Clients', 'Contact'] };
+}
 
 function App() {
+  const [messages, setMessages] = useState([{ id: 1, role: 'assistant', text: "Hey there! I'm Gurpreet's portfolio assistant. Tap a topic below or ask me about my work.", done: true }]);
+  const [input, setInput] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [activeTopic, setActiveTopic] = useState('');
+  const scrollRef = useRef(null);
+  const idRef = useRef(2);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  }, [messages]);
+
+  const sendMessage = (value) => {
+    const clean = value.trim();
+    if (!clean || typing) return;
+    const response = getResponse(clean);
+    const userMessage = { id: idRef.current++, role: 'user', text: clean, done: true };
+    const assistantMessage = { id: idRef.current++, role: 'assistant', text: response.text, title: response.title, extra: response, done: false, shown: 0 };
+    setMessages(prev => [...prev, userMessage, assistantMessage]);
+    setInput('');
+    setTyping(true);
+    setActiveTopic(response.title);
+    let count = 0;
+    const timer = window.setInterval(() => {
+      count += 2;
+      setMessages(prev => prev.map(m => m.id === assistantMessage.id ? { ...m, shown: Math.min(count, response.text.length), done: count >= response.text.length } : m));
+      if (count >= response.text.length) {
+        window.clearInterval(timer);
+        setTyping(false);
+      }
+    }, 18);
+  };
+
+  const quickTopics = [
+    { label: 'About Me', key: 'about', icon: UserRound },
+    { label: 'Skills', key: 'skills', icon: Code2 },
+    { label: 'Projects', key: 'projects', icon: Layers3 },
+    { label: 'Clients', key: 'clients', icon: Sparkles },
+    { label: 'Contact', key: 'contact', icon: Mail },
+  ];
+
   return (
-    <main className="github-page">
-      <aside className="profile-sidebar">
-        <div className="avatar-container">
-          <img className="profile-avatar" src="/profile.jpg" alt="Gurpeet Singh" />
-          <span className="avatar-status" title="Available">☺</span>
+    <main className="portfolio-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <header className="topbar">
+        <a className="brand" href="#home"><span className="brand-mark">G</span><span>GURPREET<span className="brand-dot">.</span></span></a>
+        <div className="availability"><span className="pulse-dot" /> AVAILABLE FOR OPPORTUNITIES</div>
+        <a className="github-top" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer"><Github size={17}/> <span>GitHub</span><ArrowUpRight size={14}/></a>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hello-pill"><span className="hello-spark">✦</span> HELLO, I'M</div>
+        <h1>Gurpreet <span>Singh</span><br/><em>Web Developer</em></h1>
+        <p className="hero-subtitle">I build modern, responsive and engaging digital experiences.</p>
+
+        <div className="hero-stage">
+          <div className="orbit orbit-large" />
+          <div className="orbit orbit-small" />
+          <div className="portrait-glow" />
+          <div className="portrait-ring"><img src="/profile.jpg" alt="Gurpreet Singh" className="portrait" /></div>
+          <div className="float-card float-left"><span className="float-icon"><Code2 size={16}/></span><span><b>Frontend</b><small>Development</small></span></div>
+          <div className="float-card float-right"><span className="float-icon"><Sparkles size={16}/></span><span><b>Creative</b><small>Web Design</small></span></div>
         </div>
-        <h1 className="profile-name">Guri</h1>
-        <p className="profile-username">iGurpeetSingh</p>
-        <p className="profile-bio">Hello! My name is Guri. I am a passionate Web Developer specializing in HTML, CSS, JavaScript and React.js. I create modern, responsive, and animation-rich websites.</p>
-        <a className="edit-profile" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer">Edit profile</a>
-        <div className="follow-info"><span>♟ 4 followers</span><span>·</span><span>4 following</span></div>
-        <a className="sidebar-link" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer"><span>↗</span> github.com/iGurpeetSingh</a>
-        <a className="sidebar-link" href="https://coaching-test-preparation.vercel.app/" target="_blank" rel="noreferrer"><span>🔗</span> coaching-test-preparation.vercel.app</a>
-      </aside>
 
-      <section className="readme-card" aria-label="GitHub profile README">
-        <div className="file-breadcrumb"><span>iGurpeetSingh</span> / README.md <span className="pencil">✎</span></div>
-        <article className="readme-content">
-          <h2>Hi there, I'm Gurpeet Singh <span className="wave">👋</span></h2>
-          <hr />
-          <h3>▱ Frontend Developer | Web Developer</h3>
-          <p><strong>I'm Gurpeet Singh</strong>, a passionate Web Developer who loves building modern, responsive, and user-friendly websites and web applications.</p>
-          <p>I enjoy turning ideas into real-world digital experiences through clean code, creative designs, and modern web technologies.</p>
-
-          <h3 className="section-title">🚀 About Me</h3>
-          <ul>
-            <li>🔭 I'm currently working on modern web development projects.</li>
-            <li>🌱 I'm continuously learning and improving my development skills.</li>
-            <li>💻 I have knowledge of HTML, CSS, JavaScript, and React.js.</li>
-            <li>🎨 I enjoy creating responsive and interactive user interfaces.</li>
-            <li>⚡ I'm interested in Full Stack Development and modern technologies.</li>
-            <li>👯 I'm open to collaborating on interesting web development projects.</li>
-            <li>🤝 Always excited to learn new technologies and work with developers.</li>
-          </ul>
-
-          <h3 className="section-title">🛠️ Languages and Tools :</h3>
-          <div className="language-tools" aria-label="Languages and tools">
-            <img
-              src="https://skillicons.dev/icons?i=html,css,js,react,git,github,vscode&theme=dark"
-              alt="HTML, CSS, JavaScript, React, Git, GitHub and VS Code icons"
-              loading="lazy"
-            />
-          </div>
-
-          <h3 className="section-title">🎯 My Goals</h3>
-          <ul>
-            <li>Become a skilled Full Stack Developer.</li>
-            <li>Build creative and impactful web applications.</li>
-            <li>Contribute to open-source projects.</li>
-            <li>Continuously improve my coding and problem-solving skills.</li>
-          </ul>
-
-          <h3 className="section-title">📫 Connect With Me</h3>
-          <ul>
-            <li><strong>GitHub:</strong> <a href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer"> @iGurpeetSingh</a></li>
-          </ul>
-          <hr className="bottom-rule" />
-          <p className="thanks">⭐ Thanks for visiting my profile! Feel free to explore my repositories and connect with me.</p>
-        </article>
+        <div className="hero-actions">
+          <button className="primary-btn" onClick={() => sendMessage('About me')}>More About Me <ArrowUpRight size={17}/></button>
+          <button className="outline-btn" onClick={() => sendMessage('Show my projects')}>See My Work <ChevronRight size={17}/></button>
+        </div>
       </section>
+
+      <section className="assistant-panel" aria-label="Interactive portfolio assistant">
+        <div className="panel-topline"><div className="assistant-brand"><span className="assistant-avatar"><Sparkles size={16}/></span><span><b>GURPREET AI</b><small>PORTFOLIO ASSISTANT</small></span></div><span className="live-status"><i/> LIVE</span></div>
+        <div className="chat-stream" ref={scrollRef}>
+          {messages.map(message => (
+            <div className={`message-row ${message.role}`} key={message.id}>
+              {message.role === 'assistant' && <div className="bot-avatar"><Sparkles size={15}/></div>}
+              <div className={`message-bubble ${message.role}`}>
+                {message.title && <div className="response-kicker">{message.title}</div>}
+                <p>{message.done ? message.text : message.text.slice(0, message.shown)}{!message.done && <span className="typing-cursor">▍</span>}</p>
+                {message.done && message.extra?.facts && <div className="fact-grid">{message.extra.facts.map(f => <span key={f}>{f}</span>)}</div>}
+                {message.done && message.extra?.skills && <div className="skill-cloud">{skills.map(skill => <span key={skill}>{skill}</span>)}</div>}
+                {message.done && message.extra?.projects && <div className="project-list">{projects.map((project, index) => <a className="project-card" href={project.href} target="_blank" rel="noreferrer" key={project.name}><span className="project-index">0{index + 1}</span><span className="project-info"><b>{project.name}</b><small>{project.tag}</small><em>{project.description}</em></span><ArrowUpRight size={17}/></a>)}</div>}
+                {message.done && message.extra?.contact && <a className="contact-link" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer"><Github size={16}/> github.com/iGurpeetSingh <ArrowUpRight size={14}/></a>}
+              </div>
+            </div>
+          ))}
+          {typing && <div className="typing-note"><span/><span/><span/> Gurpreet AI is typing</div>}
+        </div>
+        <div className="quick-topics">{quickTopics.map(({label,key,icon:Icon}) => <button className={activeTopic === responses[key].title ? 'topic-chip active' : 'topic-chip'} key={key} onClick={() => sendMessage(key)} disabled={typing}><Icon size={14}/>{label}</button>)}</div>
+        <form className="chat-input-wrap" onSubmit={e => { e.preventDefault(); sendMessage(input); }}>
+          <input value={input} onChange={e => setInput(e.target.value)} placeholder="Try about, skills, or projects..." aria-label="Ask about Gurpreet" />
+          <button type="submit" disabled={!input.trim() || typing} aria-label="Send message"><Send size={17}/></button>
+        </form>
+        <div className="prompt-hint">YOU CAN ASK ABOUT: <span>ABOUT</span> · <span>SKILLS</span> · <span>PROJECTS</span> · <span>CLIENTS</span> · <span>CONTACT</span></div>
+      </section>
+      <footer className="footer"><span>© {new Date().getFullYear()} GURPREET SINGH</span><span>DESIGNED WITH <b>✦</b> & BUILT FOR THE WEB</span></footer>
     </main>
   );
 }
