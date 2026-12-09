@@ -202,7 +202,8 @@ function App() {
             </div>
           </div>
         </div>
-            <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
+            <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme" aria-pressed={!dark} title={dark ? "Switch to light mode" : "Switch to dark mode"}><span className="back" aria-hidden="true"/>
+              <span className="front">{dark ? <Moon size={15}/> : <Sun size={15}/>}</span></button>
           </>
         ) : (
           <header className="chat-topbar">
@@ -223,7 +224,8 @@ function App() {
                 <small>PORTFOLIO ASSISTANT <i/> ONLINE</small>
               </span>
             </div>
-            <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
+            <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme" aria-pressed={!dark} title={dark ? "Switch to light mode" : "Switch to dark mode"}><span className="back" aria-hidden="true"/>
+              <span className="front">{dark ? <Moon size={15}/> : <Sun size={15}/>}</span></button>
           </header>
         )}
 
