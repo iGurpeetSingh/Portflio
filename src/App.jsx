@@ -46,24 +46,8 @@ function App() {
   const [typing, setTyping] = useState(false);
   const [dark, setDark] = useState(true);
   const [activeTopic, setActiveTopic] = useState('');
-  const chatSectionRef = useRef(null);
-  const chatEndRef = useRef(null);
   const timerRef = useRef(null);
   const nextId = useRef(1);
-  const scrollAfterSendRef = useRef(false);
-
-  useEffect(() => {
-    if (scrollAfterSendRef.current && chatSectionRef.current) {
-      scrollAfterSendRef.current = false;
-      chatSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, [messages.length]);
-
-  useEffect(() => {
-    if (!typing && messages.length && chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
-  }, [typing]);
 
   useEffect(() => () => window.clearInterval(timerRef.current), []);
 
@@ -73,8 +57,8 @@ function App() {
     const response = answerFor(question);
     const userId = nextId.current++;
     const assistantId = nextId.current++;
-    scrollAfterSendRef.current = messages.length === 0;
-    setMessages(prev => [...prev, { id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', response, title: response.title }]);
+    // Keep only the latest exchange: no message-history scrolling is needed.
+    setMessages([{ id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', response, title: response.title }]);
     setInput('');
     setTyping(true);
     setActiveTopic(response.title);
@@ -103,12 +87,13 @@ function App() {
   );
 
   return (
-    <main className={dark ? 'site dark' : 'site light'}>
+    <main className={dark ? `site dark ${messages.length ? 'chat-mode' : ''}` : `site light ${messages.length ? 'chat-mode' : ''}`}>
       <div className="side-word side-left">GURPREET SINGH · WEB DEVELOPER</div>
       <div className="side-word side-right">WEB DEVELOPER · GURPREET SINGH</div>
       <div className="site-frame">
         <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
 
+        {messages.length === 0 && (
         <section className="landing">
           <div className="greeting-pill">Hello!<i>〃</i></div>
           <h1>I'm <span>Gurpreet,</span><br/>Web Developer</h1>
@@ -130,9 +115,10 @@ function App() {
           {renderComposer(false)}
           <div className="landing-hint"><span>☏</span> You can ask me about : about · skills · projects · clients · contact</div>
         </section>
+        )}
 
         {messages.length > 0 && (
-          <section className="chat-section" ref={chatSectionRef}>
+          <section className="chat-section">
             <div className="chat-header">
               <div className="chat-heading"><span className="chat-avatar"><Sparkles size={17}/></span><span><b>GURPREET SINGH</b><small>PORTFOLIO ASSISTANT <i/> ONLINE</small></span></div>
               <span className="chat-session-label">PORTFOLIO CHAT</span>
@@ -162,7 +148,6 @@ function App() {
                 </div>
               ))}
               {typing && <div className="typing-status"><span/><span/><span/> Gurpreet is typing...</div>}
-              <div ref={chatEndRef}/>
             </div>
             {renderComposer(true)}
           </section>
