@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github, Code2, Sparkles, Send, UserRound, Layers3, Mail, Users, Moon, Sun, Quote, X } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Instagram, Code2, Sparkles, Send, UserRound, Layers3, Mail, Phone, Users, Moon, Sun, Quote, X } from 'lucide-react';
 
 const projects = [
   { name: 'Minex Network', tag: 'Blockchain · Web3', description: 'A dark-themed blockchain experience focused on RWA tokenization, MIRA-20 and community revenue sharing.', href: 'https://github.com/gaurisingh7878/MinexNetwork' },
@@ -30,6 +30,11 @@ const skills = [
     { name: 'VS Code', slug: 'visualstudiocode', color: '007ACC' },
   ]},
 ];
+
+const contactDetails = {
+  email: 'your.email@example.com', // Replace with Gurpreet's real Gmail address.
+  phone: '+91 XXXXX XXXXX', // Replace with Gurpreet's real mobile number.
+};
 
 const topics = [
   { label: 'About Me', key: 'about', icon: UserRound },
@@ -182,11 +187,21 @@ function App() {
                         {message.complete && message.response.kind === 'projects' && <div className="chat-projects">{projects.map((project, index) => <a href={project.href} target="_blank" rel="noreferrer" className="chat-project" key={project.name}><span className="project-no">0{index + 1}</span><span><b>{project.name}</b><small>{project.tag}</small><em>{project.description}</em></span><ArrowUpRight size={17}/></a>)}</div>}
                         {message.complete && message.response.kind === 'contact' && (
                           <div className="contact-card">
-                            <a className="contact-profile-link" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer">
-                              <span className="contact-social-icon"><Github size={18}/></span>
-                              <span><small>GITHUB</small><b>@iGurpeetSingh</b></span>
-                              <ArrowUpRight size={17}/>
-                            </a>
+                            <div className="contact-details">
+                              <div className="contact-detail-row">
+                                <Mail size={17}/>
+                                <span><small>EMAIL</small><b>{contactDetails.email}</b></span>
+                              </div>
+                              <div className="contact-detail-row">
+                                <Phone size={17}/>
+                                <span><small>PHONE</small><b>{contactDetails.phone}</b></span>
+                              </div>
+                            </div>
+                            <div className="contact-socials" aria-label="Social profiles">
+                              <a className="contact-social-button" href="https://github.com/iGurpeetSingh" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a>
+                              <span className="contact-social-button" title="Add LinkedIn profile" aria-label="LinkedIn profile not set"><Linkedin size={17}/></span>
+                              <span className="contact-social-button" title="Add Instagram profile" aria-label="Instagram profile not set"><Instagram size={17}/></span>
+                            </div>
                             <div className="contact-actions">
                               <button type="button" className="contact-action primary" onClick={() => { setContactNotice(''); setContactModalOpen(true); }}>
                                 <Mail size={16}/> Send Me a Message
@@ -216,13 +231,19 @@ function App() {
                 <div>
                   <span className="modal-eyebrow">GURPREET SINGH · CONTACT</span>
                   <h2 id="contact-modal-title">Feel free to drop me a message</h2>
-                  <p>Share a little about your idea or project.</p>
+                  <p>Fill in the details, then copy your message draft to send it.</p>
                 </div>
                 <button type="button" className="modal-close" aria-label="Close contact form" onClick={() => setContactModalOpen(false)}><X size={19}/></button>
               </div>
-              <form className="contact-modal-form" onSubmit={event => {
+              <form className="contact-modal-form" onSubmit={async event => {
                 event.preventDefault();
-                setContactNotice('The form is ready, but message delivery is not connected yet. Add a receiving email or form endpoint to receive submissions.');
+                const draft = `Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\nMessage:\n${contactForm.message}`;
+                try {
+                  await navigator.clipboard.writeText(draft);
+                  setContactNotice('Message draft copied. Paste it into Gmail or your preferred messaging app to send it.');
+                } catch {
+                  setContactNotice('Your draft is ready. Select and copy the details above, then paste them into Gmail or your preferred messaging app.');
+                }
               }}>
                 <label>
                   <span>Name</span>
