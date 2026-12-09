@@ -447,3 +447,101 @@ button>*{
   .corner-loader .loader,.corner-loader .blob{animation:none!important}
   .corner-loader .loader-inner{filter:blur(3px) contrast(10)}
 }
+
+
+/* Mobile launcher: use the full available screen width and evenly size topics. */
+@media(max-width:620px){
+  .site:not(.chat-mode) .site-frame{
+    width:100%;
+    margin:0 auto;
+    padding-left:12px;
+    padding-right:12px;
+  }
+  .site:not(.chat-mode) .landing{
+    width:100%;
+    max-width:none;
+  }
+  .site:not(.chat-mode) .chat-launcher{
+    display:block;
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:14px 12px 13px;
+    border-radius:20px;
+  }
+  .site:not(.chat-mode) .launcher-form{
+    width:100%;
+    min-width:0;
+    gap:8px;
+  }
+  .site:not(.chat-mode) .launcher-form input{
+    width:0;
+    min-width:0;
+    flex:1 1 auto;
+    padding:8px 7px;
+    font-size:12px;
+  }
+  .site:not(.chat-mode) .launcher-form button{
+    width:38px;
+    height:38px;
+    flex:0 0 38px;
+  }
+  .site:not(.chat-mode) .launcher-topics{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%;
+    gap:8px;
+    margin-top:11px;
+  }
+  .site:not(.chat-mode) .launcher-topics button{
+    width:100%;
+    min-width:0;
+    min-height:36px;
+    justify-content:center;
+    gap:5px;
+    padding:8px 3px;
+    font-size:10px;
+    white-space:nowrap;
+  }
+  .site:not(.chat-mode) .launcher-topics button svg{
+    width:13px;
+    height:13px;
+    flex:0 0 13px;
+  }
+  .site:not(.chat-mode) .landing-hint{
+    width:100%;
+    padding:0 3px;
+    font-size:8px;
+    overflow-wrap:anywhere;
+  }
+  .site.chat-mode .site-frame{
+    width:100%;
+    padding-left:12px;
+    padding-right:12px;
+  }
+  .site.chat-mode .chat-section,
+  .site.chat-mode .chat-compose{
+    width:100%;
+    max-width:none;
+  }
+}
+@media(max-width:370px){
+  .site:not(.chat-mode) .site-frame{
+    padding-left:9px;
+    padding-right:9px;
+  }
+  .site:not(.chat-mode) .chat-launcher{
+    padding:12px 9px 11px;
+  }
+  .site:not(.chat-mode) .launcher-topics{
+    gap:6px;
+  }
+  .site:not(.chat-mode) .launcher-topics button{
+    gap:4px;
+    font-size:9px;
+  }
+  .site.chat-mode .site-frame{
+    padding-left:9px;
+    padding-right:9px;
+  }
+}
