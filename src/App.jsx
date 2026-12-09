@@ -116,6 +116,17 @@ function App() {
       <div className="side-word side-left">GURPREET SINGH · WEB DEVELOPER</div>
       <div className="side-word side-right">WEB DEVELOPER · GURPREET SINGH</div>
       <div className="site-frame">
+        <div className="corner-loader" aria-hidden="true">
+          <div className="loader">
+            <div className="loader-inner">
+              <div className="blob b1"/>
+              <div className="blob b2"/>
+              <div className="blob b3"/>
+              <div className="blob b4"/>
+              <div className="blob b5"/>
+            </div>
+          </div>
+        </div>
         <button className="theme-toggle" onClick={() => setDark(value => !value)} aria-label="Toggle theme">{dark ? <Moon size={19}/> : <Sun size={19}/>}</button>
 
         {messages.length === 0 && (
