@@ -589,3 +589,134 @@ button>*{
     backdrop-filter:blur(18px) saturate(150%);
   }
 }
+
+
+/* Contact response card and tinted glass message modal. */
+.contact-card{display:grid;gap:14px;margin-top:17px;max-width:560px}
+.contact-profile-link{
+  width:fit-content;
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  min-width:210px;
+  padding:10px 13px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  background:rgba(255,255,255,.045);
+  color:var(--text);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.contact-profile-link:hover{border-color:rgba(246,185,0,.5);background:rgba(255,255,255,.075);transform:translateY(-1px)}
+.contact-social-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:rgba(246,185,0,.13);color:var(--gold)}
+.contact-profile-link>span:nth-child(2){display:grid;gap:3px;flex:1}
+.contact-profile-link small{color:var(--muted);font-size:8px;letter-spacing:1.4px}
+.contact-profile-link b{font-size:12px}
+.contact-profile-link>svg{color:var(--gold)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:11px}
+.contact-action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 18px;border-radius:24px 24px 0 24px;font-size:12px;font-weight:700}
+.contact-action.primary{--button-inner:var(--gold);color:#fff}
+.contact-action.secondary{--button-inner:var(--bg);color:var(--gold);border:1px solid rgba(246,185,0,.42)!important}
+
+.contact-modal-overlay{
+  position:absolute;
+  inset:0;
+  z-index:30;
+  display:grid;
+  place-items:center;
+  overflow-y:auto;
+  padding:22px;
+  background:rgba(3,5,9,.7);
+  -webkit-backdrop-filter:blur(11px) saturate(125%);
+  backdrop-filter:blur(11px) saturate(125%);
+  animation:contact-overlay-in .22s ease both;
+}
+.contact-modal{
+  position:relative;
+  isolation:isolate;
+  width:min(590px,100%);
+  max-height:calc(100dvh - 44px);
+  overflow-y:auto;
+  padding:clamp(20px,4vw,32px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(78,205,196,.14),transparent 44%),
+    radial-gradient(ellipse at 100% 100%,rgba(255,111,169,.13),transparent 46%),
+    linear-gradient(135deg,rgba(30,34,42,.91),rgba(15,17,23,.86) 55%,rgba(27,25,37,.9));
+  -webkit-backdrop-filter:blur(28px) saturate(155%);
+  backdrop-filter:blur(28px) saturate(155%);
+  box-shadow:0 28px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);
+  animation:contact-modal-in .28s cubic-bezier(.2,.75,.25,1) both;
+}
+.contact-modal::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  padding:1px;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(78,205,196,.78),rgba(255,255,255,.22) 35%,rgba(255,111,169,.75) 72%,rgba(246,185,0,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.contact-modal-glow{
+  position:absolute;
+  width:190px;height:190px;
+  right:-90px;top:-110px;
+  border-radius:50%;
+  background:rgba(78,205,196,.2);
+  filter:blur(55px);
+  pointer-events:none;
+  z-index:-1;
+}
+.contact-modal-heading{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.modal-eyebrow{color:#8cded8;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:1.8px}
+.contact-modal-heading h2{margin:9px 0 6px;color:#f7f8fb;font:700 clamp(21px,4vw,27px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.contact-modal-heading p{margin:0;color:rgba(240,243,248,.65);font-size:12px;line-height:1.6}
+.modal-close{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:50%;--button-inner:rgba(255,255,255,.07);color:#f7f7f7}
+.modal-close:hover{color:#8cded8}
+.contact-modal-form{display:grid;gap:13px}
+.contact-modal-form label{display:grid;gap:7px}
+.contact-modal-form label>span{color:rgba(238,242,248,.72);font-size:10px;font-weight:600;letter-spacing:.45px}
+.contact-modal-form input,.contact-modal-form textarea{
+  width:100%;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  outline:none;
+  padding:13px 15px;
+  background:rgba(255,255,255,.065);
+  color:#f8f9fc;
+  font:400 13px 'DM Sans',sans-serif;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.contact-modal-form input{min-height:47px}
+.contact-modal-form textarea{min-height:125px;resize:vertical}
+.contact-modal-form input::placeholder,.contact-modal-form textarea::placeholder{color:rgba(235,239,246,.42)}
+.contact-modal-form input:focus,.contact-modal-form textarea:focus{
+  border-color:rgba(98,216,211,.75);
+  background:rgba(255,255,255,.09);
+  box-shadow:0 0 0 3px rgba(78,205,196,.1);
+}
+.contact-modal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.contact-modal-footer>span{display:flex;align-items:center;gap:7px;color:rgba(238,242,248,.47);font-size:8px;letter-spacing:1.1px}
+.contact-modal-footer>span i{width:6px;height:6px;border-radius:50%;background:#75d5a6;box-shadow:0 0 9px rgba(117,213,166,.6)}
+.modal-submit{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 19px;border-radius:24px 24px 0 24px;--button-inner:var(--gold);color:white;font-size:12px;font-weight:700}
+.contact-form-notice{margin:0;padding:10px 12px;border:1px solid rgba(246,185,0,.25);border-radius:10px;background:rgba(246,185,0,.08);color:#f5d88c;font-size:11px;line-height:1.55}
+@keyframes contact-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes contact-modal-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:620px){
+  .contact-modal-overlay{padding:12px;place-items:center}
+  .contact-modal{padding:20px 17px;border-radius:20px;max-height:calc(100dvh - 24px)}
+  .contact-modal-heading{margin-bottom:17px}
+  .contact-modal-form{gap:11px}
+  .contact-modal-form input{min-height:44px}
+  .contact-modal-form textarea{min-height:105px}
+  .contact-modal-footer{align-items:flex-end}
+  .contact-modal-footer>span{max-width:110px;font-size:7px;line-height:1.4}
+  .modal-submit{min-height:42px;padding:0 14px;font-size:11px}
+  .contact-actions{gap:8px}
+  .contact-action{min-height:41px;padding:0 13px;font-size:10px}
+}
