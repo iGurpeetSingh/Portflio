@@ -846,3 +846,17 @@ button>*{
   .contact-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .contact-action.primary,.contact-action.secondary{min-width:0;width:100%;padding:0 8px}
 }
+
+/* Assistant replies are plain chat content, not boxed cards. */
+.assistant-answer{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:2px 0 8px!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.site.light .assistant-answer{background:transparent!important;border:0!important}
+.assistant-answer .answer-title{margin-bottom:7px}
+.assistant-answer>p{margin:0;line-height:1.75}
