@@ -173,8 +173,4 @@ function App() {
   );
 }
 
-export default App;  useEffect(() => {
-    if (messages.length && chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: 'auto', block: 'end' });
-    }
-  }, [messages]);
+export default App;
