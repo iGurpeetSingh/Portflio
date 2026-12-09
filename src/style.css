@@ -781,3 +781,68 @@ button>*{
 @media(prefers-reduced-motion:reduce){
   .chat-project::before{animation:none}
 }
+
+
+/* Sent questions and assistant typing replies use a translucent glass surface. */
+.user-bubble{
+  background:linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.035))!important;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.19);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.13);
+}
+.site.light .user-bubble{
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.34))!important;
+  border-color:rgba(30,35,45,.15);
+  color:var(--text);
+}
+.assistant-answer{
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:0 14px 14px 14px;
+  padding:11px 13px 12px;
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+}
+.site.light .assistant-answer{
+  background:rgba(255,255,255,.36);
+  border-color:rgba(30,35,45,.1);
+}
+
+/* Contact panel: two details, three social icons, then the two CTA buttons. */
+.contact-card{gap:15px}
+.contact-details{display:grid;gap:11px}
+.contact-detail-row{display:flex;align-items:center;gap:11px;color:var(--gold)}
+.contact-detail-row>span{display:grid;gap:3px}
+.contact-detail-row small{font-size:8px;letter-spacing:1.3px;color:var(--muted)}
+.contact-detail-row b{font-size:13px;font-weight:600;color:var(--text)}
+.contact-socials{display:flex;align-items:center;gap:10px;margin:2px 0 1px}
+.contact-social-button{
+  width:38px;height:38px;flex:0 0 38px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+  background:rgba(255,255,255,.065);
+  color:var(--text);
+  transition:transform .2s,border-color .2s,background .2s,color .2s;
+}
+.contact-social-button:hover{
+  transform:translateY(-2px);
+  border-color:rgba(120,218,222,.55);
+  background:rgba(120,218,222,.1);
+  color:#93e3e3;
+}
+.contact-social-button[aria-label*="not set"]{cursor:default}
+.contact-social-button[aria-label*="not set"]:hover{transform:none}
+.contact-actions{margin-top:2px}
+.contact-action.primary{min-width:185px}
+.contact-action.secondary{min-width:150px}
+@media(max-width:620px){
+  .user-bubble{max-width:88%;padding:10px 14px;font-size:12px}
+  .assistant-answer{padding:9px 10px 10px}
+  .contact-detail-row b{font-size:12px;overflow-wrap:anywhere}
+  .contact-social-button{width:35px;height:35px;flex-basis:35px}
+  .contact-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .contact-action.primary,.contact-action.secondary{min-width:0;width:100%;padding:0 8px}
+}
