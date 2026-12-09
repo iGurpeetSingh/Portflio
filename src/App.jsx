@@ -48,6 +48,14 @@ function App() {
   const [activeTopic, setActiveTopic] = useState('');
   const timerRef = useRef(null);
   const nextId = useRef(1);
+  const conversationRef = useRef(null);
+
+  useEffect(() => {
+    const conversation = conversationRef.current;
+    if (!conversation) return;
+    // Scroll only the conversation viewport; the page and composer stay in place.
+    conversation.scrollTop = conversation.scrollHeight;
+  }, [messages]);
 
   useEffect(() => () => window.clearInterval(timerRef.current), []);
 
@@ -57,8 +65,8 @@ function App() {
     const response = answerFor(question);
     const userId = nextId.current++;
     const assistantId = nextId.current++;
-    // Keep only the latest exchange: no message-history scrolling is needed.
-    setMessages([{ id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', response, title: response.title }]);
+    // Append each question/answer as a separate chat exchange.
+    setMessages(prev => [...prev, { id: userId, role: 'user', text: question }, { id: assistantId, role: 'assistant', text: '', response, title: response.title }]);
     setInput('');
     setTyping(true);
     setActiveTopic(response.title);
@@ -123,7 +131,7 @@ function App() {
               <div className="chat-heading"><span className="chat-avatar"><Sparkles size={17}/></span><span><b>GURPREET SINGH</b><small>PORTFOLIO ASSISTANT <i/> ONLINE</small></span></div>
               <span className="chat-session-label">PORTFOLIO CHAT</span>
             </div>
-            <div className="conversation">
+            <div className="conversation" ref={conversationRef}>
               <div className="welcome-copy">
                 <p>Hi there! I'm <strong>Gurpreet Singh</strong>!</p>
                 <p>Ask me about my journey, skills, projects or how we can work together.</p>
