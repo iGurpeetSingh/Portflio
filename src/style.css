@@ -1061,7 +1061,7 @@ body{overscroll-behavior:none}
   .site.chat-mode.keyboard-open .chat-topbar .corner-loader .loader{transform:scale(.32)}
   .site.chat-mode.keyboard-open .chat-topbar-copy b{font-size:9px}
   .site.chat-mode.keyboard-open .chat-topbar-copy small{font-size:6px}
-  .site.chat-mode.keyboard-open .site.chat-mode .chat-topbar .theme-toggle{width:31px;height:31px;flex-basis:31px}
+  .site.chat-mode.keyboard-open .chat-topbar .theme-toggle{width:31px;height:31px;flex-basis:31px}
   .site.chat-mode.keyboard-open .welcome-copy{display:none}
   .site.chat-mode.keyboard-open .compose-topics{display:none}
   .site.chat-mode.keyboard-open .chat-compose{margin-top:5px;padding:6px 8px}
