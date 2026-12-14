@@ -6,9 +6,9 @@ body{min-height:100vh}
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-.site{--bg:#171717;--panel:#202020;--text:#f7f7f7;--muted:#999;--line:rgba(255,255,255,.1);position:relative;min-height:100vh;overflow:clip;background:#262626;color:var(--text);padding:0 0 20px;transition:background .3s,color .3s}
-.site.light{--bg:#f4f1e9;--panel:#fff;--text:#191919;--muted:#666;--line:rgba(0,0,0,.12);background:#dedbd4;color:var(--text)}
-.site-frame{position:relative;z-index:1;width:min(1140px,calc(100% - 120px));margin:6px auto 0;background:var(--bg);box-shadow:0 0 50px rgba(0,0,0,.28);padding:1px 7.5% 28px}
+.site{--bg:rgba(23,23,23,.72);--panel:#202020;--text:#f7f7f7;--muted:#999;--line:rgba(255,255,255,.1);position:relative;isolation:isolate;min-height:100vh;overflow:clip;background:transparent;color:var(--text);padding:0 0 20px;transition:color .3s}
+.site.light{--bg:rgba(244,241,233,.76);--panel:#fff;--text:#191919;--muted:#666;--line:rgba(0,0,0,.12);background:transparent;color:var(--text)}
+.site-frame{position:relative;z-index:1;width:min(1140px,calc(100% - 120px));margin:6px auto 0;background:var(--bg);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);box-shadow:0 0 50px rgba(0,0,0,.28);padding:1px 7.5% 28px}
 .theme-toggle{position:absolute;right:25px;top:25px;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);z-index:5;transition:.25s}
 .theme-toggle:hover{border-color:var(--gold);color:var(--gold);transform:rotate(-12deg)}
 .side-word{position:fixed;z-index:0;top:50%;color:rgba(246,185,0,.09);font:700 37px 'Space Grotesk',sans-serif;letter-spacing:4px;writing-mode:vertical-rl;pointer-events:none}
@@ -1218,3 +1218,8 @@ body{overscroll-behavior:none}
     flex-basis:31px;
   }
 }
+
+
+/* Full-viewport animated Grainient background behind all portfolio content. */
+.site-grainient{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;z-index:0;pointer-events:none;overflow:hidden;}
+.site-grainient .grainient-canvas{display:block;width:100%;height:100%;}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import HalftoneReveal from './HalftoneReveal';
+import Grainient from './Grainient';
 import { ArrowUpRight, Github, Linkedin, Instagram, Code2, Sparkles, Send, UserRound, Layers3, Mail, Phone, Users, Moon, Sun, Quote, X } from 'lucide-react';
 
 const projects = [
@@ -187,6 +188,7 @@ function App() {
 
   return (
     <main className={dark ? `site dark ${messages.length ? 'chat-mode' : ''} ${keyboardOpen ? 'keyboard-open' : ''}` : `site light ${messages.length ? 'chat-mode' : ''} ${keyboardOpen ? 'keyboard-open' : ''}`}>
+      <Grainient className="site-grainient" colors={['#120f17', '#2a0f0a', '#9a3412', '#f97316', '#fed7aa']} lightMode={!dark} speed={0.55} flow={0.7} scale={1.15} grainAmount={0.09} interactive={false} intro />
       <div className="side-word side-left">GURPREET SINGH · WEB DEVELOPER</div>
       <div className="side-word side-right">WEB DEVELOPER · GURPREET SINGH</div>
       <div className="site-frame">
