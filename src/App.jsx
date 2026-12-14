@@ -242,7 +242,7 @@ function App() {
             </div>
             <div className="portrait-area">
               <div className="portrait-disc"/>
-              <HalftoneReveal className="hero-portrait" src="/profile.webp" alt="Gurpreet Singh portrait" />
+              <HalftoneReveal className="hero-portrait" alt="Portfolio portrait reveal" />
             </div>
             <div className="hero-cta">
               <button className="hero-button filled" onClick={() => sendMessage('about')}>More About Me</button>
