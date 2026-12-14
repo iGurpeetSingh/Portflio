@@ -1,0 +1,3 @@
+.halftone-reveal{position:relative;display:block;overflow:hidden;isolation:isolate;touch-action:pan-y;cursor:crosshair}
+.halftone-reveal-canvas{display:block;width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.halftone-reveal{cursor:default}}

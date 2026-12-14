@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import HalftoneReveal from './HalftoneReveal';
 import { ArrowUpRight, Github, Linkedin, Instagram, Code2, Sparkles, Send, UserRound, Layers3, Mail, Phone, Users, Moon, Sun, Quote, X } from 'lucide-react';
 
 const projects = [
@@ -241,7 +242,7 @@ function App() {
             </div>
             <div className="portrait-area">
               <div className="portrait-disc"/>
-              <img className="hero-portrait" src="/profile.jpg" alt="Gurpreet Singh portrait"/>
+              <HalftoneReveal className="hero-portrait" src="/profile.webp" alt="Gurpreet Singh portrait" />
             </div>
             <div className="hero-cta">
               <button className="hero-button filled" onClick={() => sendMessage('about')}>More About Me</button>
