@@ -242,7 +242,7 @@ function App() {
             </div>
             <div className="portrait-area">
               <div className="portrait-disc"/>
-              <HalftoneReveal className="hero-portrait" src="/portfolio-character.webp" alt="Anime character portrait" fit="contain" mode="color" shape="dot" cellSize={5} paperColor={dark ? "#171717" : "#f4f1e9"} />
+              <HalftoneReveal className="hero-portrait" src="/portfolio-character.avif" alt="Anime character portrait" fit="contain" mode="color" shape="dot" cellSize={5} paperColor={dark ? "#171717" : "#f4f1e9"} />
             </div>
             <div className="hero-cta">
               <button className="hero-button filled" onClick={() => sendMessage('about')}>More About Me</button>
